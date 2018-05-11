@@ -24,6 +24,22 @@ Welcome to the nginx wiki!
     }
 ~~~
 
+~~~
+http://opentutorials.org:80/production/module/index.php?type=module&id=12
+
+$host : opentutorials.org
+$uri : /production/module/index.php
+$args : type=module&id=12
+server_addr : 115.68.24.88
+server_name : localhost
+server_port : 80
+server_protocol : HTTP/1.1
+$arg_type : module
+$request_uri : /production/module/index.php?type=module&id=12
+$request_filename : /usr/local/nginx/html/production/module/index.php
+~~~
+
+
 
 
 https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
