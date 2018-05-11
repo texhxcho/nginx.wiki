@@ -1,0 +1,29 @@
+Welcome to the nginx wiki!
+
+# Reverse Proxy 설정
+- 손쉽게 reverse proxy 설정이 가능함
+- ELK 앞단에 두고 인증하는 기능을 둘수 있음, auth_basic 와 auth_basic_user_file 을 설정하면 됨
+- 기존 KIBANA Port 를 5602로 바꾸고 다음과 같이 proxy_pass 를 설정하면 됨
+~~~
+    location / {
+	auth_basic "Restricted";
+	auth_basic_user_file /etc/nginx/security/.htpasswd;
+    	proxy_pass              http://xxx.xxx.xxx.xxx:5602;
+    	proxy_set_header        Host xxx.xxx.xxx.xx;
+	proxy_set_header        Referer "";
+    	proxy_set_header        X-Real-IP $remote_addr;
+    	proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+    	proxy_http_version      1.1;
+    	proxy_connect_timeout   150;
+    	proxy_send_timeout      100;
+    	proxy_read_timeout      100;
+    	proxy_buffers           16 64k;
+    	proxy_busy_buffers_size 64k;
+    	client_max_body_size    256k;
+    	client_body_buffer_size 128k;
+    }
+~~~
+
+
+
+https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
