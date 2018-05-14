@@ -30,6 +30,33 @@ Welcome to the nginx wiki!
 vi /etc/nginx/conf.d/default.conf
 ~~~
 
+## 하나의 Port 로 2개의 서비스 운영시 다음과 같이 설정함
+- 단, uri path 가 서로 달라야 함(아직 더 좋은 방법을 찾지 못해 임시처리한 방법임)
+- 다음 예재는 1.123.123.123:5602 와 2.123.123.123:8081 를 분기한 예제임
+- http://2.123.123.123:8081/main~, http://2.123.123.123:8081/server~, http://2.123.123.123:8081/resources~, http://2.123.123.123:8081/rest~ 인 경우와 명백히 URI 가 분리되어 있어 가능함
+~~~
+    location / {
+	auth_basic "Restricted";
+	auth_basic_user_file /etc/nginx/security/.htpasswd;
+    	proxy_pass              http://1.123.123.123:5602;
+    	proxy_set_header        Host 1.123.123.123;
+	proxy_set_header        Referer "";
+    	proxy_set_header        X-Real-IP $remote_addr;
+    	proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location ~ ^/(main|server|resources|rest) {
+	auth_basic "Restricted";
+	auth_basic_user_file /etc/nginx/security/.htpasswd;
+    	proxy_pass              http://2.123.123.123:8081;
+    	proxy_set_header        Host 2.123.123.123;
+        proxy_set_header        X-Real-IP $remote_addr;
+        proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_redirect 		off;
+    }
+~~~
+
+
 ## nginx 설정 파일내 변수 및 사용 방법 예시
 ~~~
 http://opentutorials.org:80/production/module/index.php?type=module&id=12
@@ -54,3 +81,4 @@ $request_filename : /usr/local/nginx/html/production/module/index.php
 - https://raymii.org/s/tutorials/NGINX_proxy_folder_to_different_root.html
 - https://stackoverflow.com/questions/35320674/how-can-i-have-same-rule-for-two-locations-in-nginx-config
 - https://opentutorials.org/module/384/4508
+- https://www.joinc.co.kr/w/man/12/proxy
