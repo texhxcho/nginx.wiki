@@ -36,6 +36,7 @@ Welcome to the nginx wiki!
 ~~~
 htpasswd -c .htpasswd aaa
 ~~~
+* 참조 : https://httpd.apache.org/docs/current/ko/programs/htpasswd.html
 
 
 ## nginx 설정 파일
