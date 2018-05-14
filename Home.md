@@ -28,12 +28,14 @@ Welcome to the nginx wiki!
     	client_body_buffer_size 128k;
     }
 ~~~
+- NGINX reverseProxy 설정 추가 : https://discuss.elastic.co/t/reverse-proxy-with-nginx/80244/2
 
 ## .htpasswd 설정 방법
 - 사용자 aaa의 암호를 추가하거나 수정한다
 - 명령행의 암호(Pwd4Steve)를 MD5 알고리즘으로 암호화하여 지정한 파일에 저장한다.
 - 아래 등록한 계정/패스워드로 해당 서비스에 nginx 로그인을 통해 접속이 가능하다
 ~~~
+cd /etc/nginx/security
 htpasswd -c .htpasswd aaa
 ~~~
 * 참조 : https://httpd.apache.org/docs/current/ko/programs/htpasswd.html
