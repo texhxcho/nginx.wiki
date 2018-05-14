@@ -24,6 +24,13 @@ Welcome to the nginx wiki!
     }
 ~~~
 
+## nginx 설정 파일
+- yum 으로 설치시
+~~~
+vi /etc/nginx/conf.d/default.conf
+~~~
+
+## nginx 설정 파일내 변수 및 사용 방법 예시
 ~~~
 http://opentutorials.org:80/production/module/index.php?type=module&id=12
 
@@ -41,5 +48,9 @@ $request_filename : /usr/local/nginx/html/production/module/index.php
 
 
 
-
-https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
+# 참조
+- https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
+- https://serverfault.com/questions/775958/reverse-proxy-for-nginx-configuration-for-subpath
+- https://raymii.org/s/tutorials/NGINX_proxy_folder_to_different_root.html
+- https://stackoverflow.com/questions/35320674/how-can-i-have-same-rule-for-two-locations-in-nginx-config
+- https://opentutorials.org/module/384/4508
